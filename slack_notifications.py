@@ -150,12 +150,24 @@ def _validate_contact(contact: GradebookContact) -> None:
         raise SyncError("Published gradebook link is missing.")
 
 
+def _message_footer(gradebook_link: str, contact_name: str) -> str:
+    return (
+        f"Remember, you can check your grades here: {gradebook_link}\n\n"
+        f"If you have any questions, please reach out to {contact_name} on Slack! Remember: "
+        "If you have no comments on any standards and no Additional Feedback signifying "
+        "that your assignment was missing, that means your assignment was done correctly, "
+        "has been graded, and no further action needs to be taken. A line with \"--\" can "
+        "also be ignored. Thank you."
+    )
+
+
 def build_slack_draft(
     contact: GradebookContact,
     spec: AssignmentSpec,
     snapshot: GradeSnapshot,
     *,
     staff_test_copy: bool = False,
+    contact_name: str = "your instructor",
 ) -> SlackDraft:
     _validate_contact(contact)
     if len(snapshot.cells) != len(spec.standards):
@@ -169,12 +181,7 @@ def build_slack_draft(
             "*Comments on standards:*\n\t--\n\n"
             "*Additional Feedback:*\n"
             "> Complete: You have received full credit for this lab.\n\n"
-            f"Remember, you can check your grades here: {contact.gradebook_link}\n\n"
-            "If you have any questions, please reach out to Prof. Cao on Slack! Remember: "
-            "If you have no comments on any standards and no Additional Feedback signifying "
-            "that your assignment was missing, that means your assignment was done correctly, "
-            "has been graded, and no further action needs to be taken. A line with \"--\" can "
-            "also be ignored. Thank you."
+            + _message_footer(contact.gradebook_link, contact_name)
         )
         return SlackDraft(
             username=contact.username,
@@ -225,12 +232,7 @@ def build_slack_draft(
         f"{opening}\n\n"
         f"*Comments on standards:*\n{comments}\n\n"
         f"*Additional Feedback:*\n> {additional}\n\n"
-        f"Remember, you can check your grades here: {contact.gradebook_link}\n\n"
-        "If you have any questions, please reach out to Prof. Cao on Slack! Remember: "
-        "If you have no comments on any standards and no Additional Feedback signifying "
-        "that your assignment was missing, that means your assignment was done correctly, "
-        "has been graded, and no further action needs to be taken. A line with \"--\" can "
-        "also be ignored. Thank you."
+        + _message_footer(contact.gradebook_link, contact_name)
     )
     return SlackDraft(
         username=contact.username,

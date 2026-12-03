@@ -1126,6 +1126,7 @@ def prepare_slack_context(
                     spec,
                     snapshot,
                     staff_test_copy=staff_test_copy,
+                    contact_name=str(config.get("slack_contact_name") or "your instructor"),
                 )
             )
         except SyncError as exc:
