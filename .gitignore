@@ -1,0 +1,35 @@
+# Local course configuration (real org, spreadsheet ID, grader logins).
+# Copy config.example.json to config.json and fill in your own values.
+config.json
+
+# Credentials: the app stores these in ~/Library/Application Support,
+# but never commit any that end up here by accident.
+*service-account*.json
+*-token.json
+credentials*.json
+semester.json
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Logs / runtime
+*.log
+*.pid
+
+# Local data exports (could contain student grades)
+*.xlsx
+*.csv
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
