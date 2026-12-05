@@ -1,14 +1,14 @@
 # SDS 192 Grading Desk
 
+[![tests](https://github.com/amberzhanglc/sds192-grading-desk/actions/workflows/tests.yml/badge.svg)](https://github.com/amberzhanglc/sds192-grading-desk/actions/workflows/tests.yml)
+
 A local Streamlit app I built while working as a grader for SDS 192, an intro data science course at Smith College. It connects Classroom 50, GitHub, Google Sheets, and Slack so that grading a whole class, and sending everyone their feedback, can each be done in one pass.
 
 ## Background
 
-In this course, students submit work as GitHub repositories. Graders leave feedback as comments on each student's Feedback pull request, scores go into a shared Google Sheet gradebook, and students get their feedback on Slack.
+In this course, students submit work as GitHub repositories. Graders leave feedback as comments on each student's Feedback pull request, scores go into a shared Google Sheet gradebook, and students get their feedback on Slack and their own gradebook.
 
-This semester the course moved from GitHub Classroom to Classroom 50, and the grading tooling needed to be updated for it. I took that as a chance to build a new version around one idea: the comments on GitHub should be the only grading input. Once the comments are written, the app moves the scores and notes into the gradebook for every student at once, without entering anything again by hand.
-
-I built a first version, showed it to the instructor, and have been using it this semester for about 20 students, 9 labs, 3 projects, and smaller items like peer evaluations.
+This semester the course moved from GitHub Classroom to Classroom 50. The app is built around one idea: the comments on GitHub are the only grading input. Once they're written, the app moves the scores and notes into the gradebook for every student at once, with nothing entered again by hand.
 
 ## Grading an assignment
 
@@ -16,7 +16,7 @@ I built a first version, showed it to the instructor, and have been using it thi
 
 1. **Pick an assignment.** The criteria and point values are read from the gradebook's reference sheet.
 2. **Load students.** The roster comes from Classroom 50 and each student is matched to their worksheet in the gradebook.
-3. **Read comments.** Select the students (often the whole class) and the app reads each one's Feedback PR. A status table shows what was found for each student, with links back to the comments.
+3. **Read comments.** Select one or more students, or the whole class, and the app reads each one's Feedback PR. A status table shows what was found for each student, with links back to the comments.
 4. **Preview and write.** Every cell that will change is listed. After confirming, all students are written in a single batch.
 
 Whether a student got full marks, lost points on some criteria, or didn't submit, it's handled in the same pass.
@@ -83,6 +83,15 @@ You'll also need:
 - a Slack bot token, if you want to send notifications
 
 The organization, classroom slug, and Sheet ID can also be entered in the app's sidebar and are saved locally. The grader accounts and assignment-specific rules (like which criteria are graded by hand) only come from `config.json`.
+
+To run the tests:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests use made-up students and comments with stand-ins for GitHub and Google Sheets, so they don't need any accounts or network access. They cover comment parsing, gradebook reads and writes (including the check that stops a stale write), Classroom 50 group matching, Slack messages, and local token storage.
 
 On macOS, `install_grading_app_service.command` sets the app up as a background service, and `start_grading_app.command` opens it.
 
